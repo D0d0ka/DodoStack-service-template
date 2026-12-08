@@ -25,3 +25,7 @@ at the repository root. Git installs derive package names from the manifest ID.
 
 Verify signed-out access, CSRF failures, isolation between two accounts, service
 disable/enable, and an offline backup/restore with temporary data before release.
+
+DodoStack itself:
+
+https://github.com/D0d0ka/DodoStack
