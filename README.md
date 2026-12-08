@@ -4,6 +4,11 @@ Copy the contents of this folder into `services/your_package/`, or into the root
 of a new Git repository. The template is a working private notebook. It uses
 the shared DodoStack account ID, checks sign-in and CSRF, escapes rendered text,
 and keeps its SQLite data in `instance/`. It does not initialize data on import.
+`dodo.storage.SQLiteStore` handles transactions and ordered schema migrations;
+`dodo.pagination.paginate` provides bounded pagination for larger lists.
+See [the agent development guide](foragentsdevelopingaservice.md) for API examples
+and the full implementation and verification workflow. These helpers require a
+DodoStack host version that includes `dodo.storage` and `dodo.pagination`.
 
 1. Change `id`, name, description, aliases and order in `service.json`. The ID is
    a unique lowercase hostname label; the directory is a Python package name.
