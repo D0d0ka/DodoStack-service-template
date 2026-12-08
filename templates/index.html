@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin">
+  <title>Example Notes</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="/static/account-menu.css">
+</head>
+<body>
+  <header><a href="{{ workspace_url }}/">← DodoStack</a>{{ account_menu() }}</header>
+  <main>
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="" width="56" height="56">
+    <h1>Example Notes</h1>
+    <p>A private note for {{ current_user.username }}.</p>
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="{{ url_for('save') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="note">Your note</label>
+      <textarea id="note" name="note" rows="12" maxlength="10000">{{ note }}</textarea>
+      <button type="submit">Save note</button>
+    </form>
+  </main>
+</body>
+</html>

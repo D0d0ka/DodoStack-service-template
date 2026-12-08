@@ -1,0 +1,16 @@
+{
+  "id": "example",
+  "name": "Example Notes",
+  "description": "A small private notebook built with your DodoStack account.",
+  "entrypoint": "app:app",
+  "logo": "static/logo.png",
+  "search_aliases": ["notes", "notebook"],
+  "order": 100,
+  "backup": {
+    "description": "Private notes and local configuration.",
+    "paths": [
+      {"path": "/instance", "kind": "directory"},
+      {"path": "/.env", "kind": "file"}
+    ]
+  }
+}
