@@ -8,10 +8,8 @@ if str(ROOT) not in sys.path:
 
 from dodo.cleanup import compact_only, main
 
-
 def cleanup(context):
     compact_only(Path(__file__).resolve().parent / 'instance' / 'notes.sqlite3', context)
-
 
 if __name__ == '__main__':
     raise SystemExit(main(cleanup, 'Example Notes cleanup'))

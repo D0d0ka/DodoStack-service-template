@@ -10,7 +10,6 @@ app = WebApplication(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 256 * 1024
 DATABASE = Path(app.instance_path) / 'notes.sqlite3'
 
-
 @contextmanager
 def database():
     DATABASE.parent.mkdir(parents=True, exist_ok=True)
@@ -18,7 +17,6 @@ def database():
         db.row_factory = sqlite3.Row
         db.execute('CREATE TABLE IF NOT EXISTS notes (account_id INTEGER PRIMARY KEY, body TEXT NOT NULL)')
         yield db
-
 
 @app.get('/')
 @require_login
