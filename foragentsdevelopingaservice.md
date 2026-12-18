@@ -226,7 +226,7 @@ information, skip symlinks, protect active jobs, and collect only unreferenced
 regular files older than 48 hours. Applying cleanup requires stopping the workspace
 and standalone services first.
 
-Use only DodoStack's `create_backup.py` and `restore_backup.py` for offline
+Use only DodoStack's `data.py create_backup` and `data.py restore_backup` for offline
 backup/restore. Both require stopping all services. Exercise restore in a temporary
 installation; never test it against personal data. Backups contain secrets and
 are not encrypted.
